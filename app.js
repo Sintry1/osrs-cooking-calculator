@@ -277,8 +277,11 @@ function createFoodCard(f) {
     const card = document.createElement('div');
     card.className = `food-card ${f.profit >= 0 ? 'profitable' : 'unprofitable'}`;
 
-    // Inventory load: 28 items per cook (used as a quick "per trip" figure).
-    const perInventory = f.profit * 28;
+    // Inventory load: 28 slots per trip, but a multi-part food consumes one slot per
+    // input item, so you can only make floor(28 / inputs) of it per inventory.
+    const bestMethod = f.methods.find(m => m.label === f.bestLabel) || f.methods[0];
+    const itemsPerInv = Math.floor(28 / bestMethod.inputs.length);
+    const perInventory = f.profit * itemsPerInv;
 
     // One row per sourcing method. With a single method we show a compact line;
     // with two (pies) we show both and mark the cheaper "best" one.
@@ -332,7 +335,7 @@ function createFoodCard(f) {
                 ROI: ${formatROI(f.roi)}
             </span>
             <span class="meta-text">
-                ${f.hp} HP · ${formatProfit(perInventory)}/inv (28)
+                ${f.hp} HP · ${formatProfit(perInventory)}/inv (${itemsPerInv})
             </span>
         </div>
     `;
