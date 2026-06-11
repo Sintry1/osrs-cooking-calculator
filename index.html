@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#7a3b1f">
+    <meta name="description" content="OSRS Cooking Profit Calculator - Most profitable food to cook right now using live Grand Exchange prices">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="OSRS Cooking">
+
+    <title>OSRS Cooking Profit Calculator</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/png" href="icons/icon-192.png">
+    <link rel="apple-touch-icon" href="icons/icon-192.png">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <h1>OSRS Cooking Profit</h1>
+            <div class="header-info">
+                <span class="info-badge" id="bestDisplay">—</span>
+            </div>
+        </div>
+        <button id="refreshBtn" class="refresh-btn">
+            <span class="refresh-icon">↻</span> Refresh prices
+        </button>
+    </header>
+
+    <!-- Status Bar -->
+    <div id="statusBar" class="status-bar">
+        <span id="statusText">Tap refresh to load prices</span>
+        <span id="lastUpdated" class="last-updated"></span>
+    </div>
+
+    <!-- Assumptions note -->
+    <div class="assumptions">
+        Assumes <strong>Cooking cape</strong> (level 99, never burns). Profit = cooked price − 2% GE tax − cost of raw ingredients.
+    </div>
+
+    <!-- Controls -->
+    <div class="sort-controls">
+        <select id="categorySelect" class="sort-select">
+            <option value="all">All food</option>
+            <option value="Fish">Fish &amp; shellfish</option>
+            <option value="Meat">Meat</option>
+            <option value="Pie">Pies</option>
+            <option value="Pizza">Pizzas</option>
+            <option value="Potato">Potato dishes</option>
+            <option value="Other">Other</option>
+        </select>
+        <select id="sortSelect" class="sort-select">
+            <option value="profit">Profit (high → low)</option>
+            <option value="roi">ROI % (high → low)</option>
+            <option value="name">Name (A–Z)</option>
+            <option value="level">Cooking level</option>
+        </select>
+    </div>
+
+    <!-- Loading Spinner -->
+    <div id="loadingSpinner" class="loading-spinner hidden">
+        <div class="spinner"></div>
+        <p>Loading prices...</p>
+    </div>
+
+    <!-- Food Container -->
+    <main id="foodContainer" class="food-container">
+        <!-- Food cards inserted here by JavaScript -->
+    </main>
+
+    <!-- Error Message -->
+    <div id="errorMessage" class="error-message hidden">
+        <p>Failed to load prices. Please check your connection and try again.</p>
+        <button onclick="loadPrices()" class="retry-btn">Retry</button>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p class="footer-text">Profit = (Cooked price × 0.98) − raw ingredient cost &nbsp;·&nbsp; per item</p>
+        <p class="footer-credit">
+            Prices from <a href="https://prices.runescape.wiki" target="_blank">OSRS Wiki</a> |
+            Food data from <a href="https://oldschool.runescape.wiki/w/Cooking" target="_blank">OSRS Cooking</a>
+        </p>
+    </footer>
+
+    <!-- Install Prompt (for PWA) -->
+    <div id="installPrompt" class="install-prompt hidden">
+        <div class="install-content">
+            <p>📱 Install this app for quick access!</p>
+            <button id="installBtn" class="install-btn">Install</button>
+            <button id="dismissInstall" class="dismiss-btn">Not now</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
